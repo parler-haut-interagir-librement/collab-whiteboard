@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=5e09e93e190d8124f45eeb7c04e3fa4c5991312a40e0ed05aa618e6a5e42f89b -->
+<!-- phil-dev source-sha256=6264c4404e12a9239ad78267a7bb79ed9deb95899b158a72a62de4aa5c8fc2eb -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/collab-whiteboard` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-26
+
+### Corrigé
+
+- `MercureWhiteboardUpdates::subscribeUrl()` s'abonne par `match` à un hub Mercure 1.0, le réglage par défaut de
+  symfony/mercure 0.10, et par `topic` à un hub 0.x seulement. Elle écrivait toujours `topic`, qu'un hub 1.0 ne prend
+  pas : aucun changement, pointeur laser ni vue du présentateur
+  n'arrivait aux participants.
+
+### Sécurité
+
+- Le type de document d'un export SVG écrit en UTF-16 ou en UTF-32 est refusé aussi : il échappait au contrôle, qui
+  cherche `<!DOCTYPE` dans les octets, et une entité de 100 ko nommée 5 000 fois donnait 500 Mo de texte.
 
 ## 0.1.1-alpha - 2026-12-22
 
